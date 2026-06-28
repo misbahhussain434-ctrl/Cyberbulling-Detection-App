@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyberbullying Detection App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1>Cyberbullying Detection</h1>
+          <p class="sub">
+            Load a dataset, train a model, search tweets, and predict labels.
+          </p>
+        </div>
+        <div class="status" id="statusPill">Checking…</div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>1) Load dataset</h2>
+          <p class="muted">
+            Expected columns: <code>tweet_text</code>, <code>cyberbullying_type</code>.
+          </p>
+
+          <div class="row">
+            <button class="btn" id="loadDefaultBtn">Load default CSV</button>
+            <span class="muted small">Looks for <code>cyberbullying_tweets.csv</code> in this folder.</span>
+          </div>
+
+          <div class="row">
+            <input type="file" id="csvFile" accept=".csv" />
+            <button class="btn btn-secondary" id="uploadBtn">Upload CSV</button>
+          </div>
+
+          <div class="row">
+            <button class="btn btn-secondary" id="statsBtn">View stats</button>
+            <button class="btn btn-secondary" id="labelsBtn">Get labels</button>
+          </div>
+
+          <pre class="output" id="datasetOutput">—</pre>
+        </section>
+
+        <section class="card">
+          <h2>2) Train model</h2>
+          <p class="muted">
+            Trains a TF‑IDF + Logistic Regression classifier.
+          </p>
+          <div class="row">
+            <button class="btn" id="trainBtn">Train</button>
+          </div>
+          <pre class="output" id="trainOutput">—</pre>
+        </section>
+
+        <section class="card">
+          <h2>3) Predict</h2>
+          <p class="muted">Enter text to classify.</p>
+          <textarea id="predictText" rows="5" placeholder="Type a tweet…"></textarea>
+          <div class="row">
+            <button class="btn" id="predictBtn">Predict</button>
+          </div>
+          <pre class="output" id="predictOutput">—</pre>
+        </section>
+
+        <section class="card">
+          <h2>4) Search dataset</h2>
+          <p class="muted">Filter by keyword and/or label.</p>
+          <div class="row">
+            <input id="searchText" placeholder="Search text (optional)" />
+            <input id="limit" type="number" min="1" max="1000" value="50" />
+          </div>
+          <div class="row">
+            <input id="labelFilter" placeholder="Labels (comma-separated, optional)" />
+            <button class="btn btn-secondary" id="searchBtn">Search</button>
+          </div>
+          <pre class="output" id="searchOutput">—</pre>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span class="muted small">
+          Tip: if you don’t have the CSV, use “Upload CSV”.
+        </span>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
+
